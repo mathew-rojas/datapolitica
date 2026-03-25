@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataPolítica · Datos, Poder e Inversiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --line: #2a2a2a;
+    --text: #e8e4dc;
+    --muted: #7a7570;
+    --accent: #c8b560;
+    --accent2: #4a8fa3;
+    --red: #c25a4a;
+    --green: #5a9e6f;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; letter-spacing: .12em; color: var(--accent);
+    text-transform: uppercase; text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; letter-spacing: .06em; color: var(--muted);
+    text-decoration: none; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent, transparent 39px,
+      var(--line) 39px, var(--line) 40px
+    );
+    opacity: .35;
+  }
+  .hero-left { position: relative; z-index: 1; padding-right: 4rem; }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: .2em; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .hero-tag::before {
+    content: ''; display: inline-block;
+    width: 24px; height: 1px; background: var(--accent);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -.02em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: italic; color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--muted); max-width: 440px;
+    margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: .8rem 1.8rem;
+    background: var(--accent); color: #0a0a0a;
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: #ddc96f; transform: translateY(-1px); }
+  .btn-secondary {
+    padding: .8rem 1.8rem;
+    background: transparent; color: var(--text);
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--line); cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-secondary:hover { border-color: var(--muted); color: var(--accent); }
+
+  .hero-right {
+    position: relative; z-index: 1;
+    display: grid; gap: 1rem;
+  }
+  .stat-card {
+    background: var(--bg2); border: 1px solid var(--line);
+    padding: 1.5rem; position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(16px);
+    animation: fadeUp .5s forwards;
+  }
+  .stat-card:nth-child(1) { animation-delay: .1s; }
+  .stat-card:nth-child(2) { animation-delay: .22s; }
+  .stat-card:nth-child(3) { animation-delay: .34s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .stat-card.ds::before { background: var(--accent); }
+  .stat-card.pol::before { background: var(--accent2); }
+  .stat-card.inv::before { background: var(--green); }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: .15em; color: var(--muted);
+    text-transform: uppercase; margin-bottom: .5rem;
+  }
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700; line-height: 1;
+  }
+  .stat-card.ds .stat-value { color: var(--accent); }
+  .stat-card.pol .stat-value { color: var(--accent2); }
+  .stat-card.inv .stat-value { color: var(--green); }
+  .stat-desc { font-size: 13px; color: var(--muted); margin-top: .4rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 2.5rem; border-bottom: 1px solid var(--line); }
+
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--muted); letter-spacing: .15em;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+  }
+  h2 span { color: var(--accent); }
+
+  /* ARTICLES GRID */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .article-card {
+    background: var(--bg);
+    padding: 2rem;
+    text-decoration: none; color: inherit;
+    display: flex; flex-direction: column;
+    gap: .75rem;
+    transition: background .2s;
+    cursor: pointer;
+  }
+  .article-card:hover { background: var(--bg2); }
+  .article-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+    padding: 3px 8px; display: inline-block; width: fit-content;
+  }
+  .tag-ds { background: rgba(200,181,96,.12); color: var(--accent); }
+  .tag-pol { background: rgba(74,143,163,.12); color: var(--accent2); }
+  .tag-inv { background: rgba(90,158,111,.12); color: var(--green); }
+  .article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; line-height: 1.3;
+  }
+  .article-excerpt { font-size: .9rem; color: var(--muted); line-height: 1.7; }
+  .article-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--muted); letter-spacing: .08em;
+    margin-top: auto; padding-top: .75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* TOPICS */
+  .topics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .topic-block { padding: 2rem 0; border-top: 2px solid; }
+  .topic-block.ds { border-color: var(--accent); }
+  .topic-block.pol { border-color: var(--accent2); }
+  .topic-block.inv { border-color: var(--green); }
+  .topic-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .topic-block.ds .topic-icon { color: var(--accent); }
+  .topic-block.pol .topic-icon { color: var(--accent2); }
+  .topic-block.inv .topic-icon { color: var(--green); }
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; margin-bottom: .75rem;
+  }
+  .topic-desc { font-size: .9rem; color: var(--muted); line-height: 1.8; }
+  .topic-list {
+    list-style: none; margin-top: 1.25rem;
+    display: flex; flex-direction: column; gap: .5rem;
+  }
+  .topic-list li {
+    font-size: .85rem; color: var(--muted);
+    padding-left: 1rem; position: relative;
+  }
+  .topic-list li::before {
+    content: '→'; position: absolute; left: 0;
+    font-family: monospace;
+  }
+  .topic-block.ds .topic-list li::before { color: var(--accent); }
+  .topic-block.pol .topic-list li::before { color: var(--accent2); }
+  .topic-block.inv .topic-list li::before { color: var(--green); }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--bg2);
+    padding: 5rem 2.5rem;
+    border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .newsletter h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+  .newsletter-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: flex; gap: .5rem; }
+  .form-input {
+    flex: 1; padding: .85rem 1rem;
+    background: var(--bg3); border: 1px solid var(--line);
+    color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: .9rem; outline: none;
+    transition: border-color .2s;
+  }
+  .form-input::placeholder { color: var(--muted); }
+  .form-input:focus { border-color: var(--accent); }
+  .form-note { font-size: .8rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; letter-spacing: .15em; color: var(--accent);
+    text-transform: uppercase;
+  }
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--muted); letter-spacing: .05em;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--bg2); border-bottom: 1px solid var(--line);
+    padding: .6rem 0; overflow: hidden;
+    position: relative; margin-top: 64px;
+  }
+  .ticker-inner {
+    display: flex; gap: 3rem;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: .08em; color: var(--muted);
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .ticker-item .up { color: var(--green); }
+  .ticker-item .down { color: var(--red); }
+  .ticker-sep { color: var(--line); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero::before { display: none; }
+    .hero-left { padding-right: 0; }
+    .topics-row { grid-template-columns: 1fr; }
+    .newsletter { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">DataPolítica</a>
+  <ul class="nav-links">
+    <li><a href="#datos">Datos</a></li>
+    <li><a href="#politica">Política</a></li>
+    <li><a href="#inversiones">Inversiones</a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">IPSA <span class="up">▲ 0.42%</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">USD/CLP <span class="down">▼ 948.2</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">BTC <span class="up">▲ 2.1%</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Aprobación presidencial <span class="up">34%</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Inflación Chile <span class="down">▼ 4.8% a/a</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">S&P 500 <span class="up">▲ 0.29%</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Cobre <span class="up">▲ $4.21/lb</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">IPSA <span class="up">▲ 0.42%</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">USD/CLP <span class="down">▼ 948.2</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">BTC <span class="up">▲ 2.1%</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Aprobación presidencial <span class="up">34%</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Inflación Chile <span class="down">▼ 4.8% a/a</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">S&P 500 <span class="up">▲ 0.29%</span></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Cobre <span class="up">▲ $4.21/lb</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Análisis basado en datos</div>
+    <h1>Donde los <em>datos</em> encuentran el poder</h1>
+    <p class="hero-desc">
+      Ciencia de datos aplicada a la política y las inversiones. Modelos, visualizaciones y análisis para entender Chile y el mundo con rigor cuantitativo.
+    </p>
+    <div class="btn-group">
+      <a href="#articulos" class="btn-primary">Explorar análisis</a>
+      <a href="#temas" class="btn-secondary">Ver temáticas</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card ds">
+      <div class="stat-label">Datasets analizados</div>
+      <div class="stat-value">2.4M</div>
+      <div class="stat-desc">Registros electorales, económicos y financieros de Chile</div>
+    </div>
+    <div class="stat-card pol">
+      <div class="stat-label">Años de datos electorales</div>
+      <div class="stat-value">35</div>
+      <div class="stat-desc">Desde el plebiscito de 1988 hasta hoy</div>
+    </div>
+    <div class="stat-card inv">
+      <div class="stat-label">Modelos publicados</div>
+      <div class="stat-value">18</div>
+      <div class="stat-desc">Backtesting, forecasting y análisis de riesgo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICULOS -->
+<section id="articulos">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Análisis <span>recientes</span></h2>
+  </div>
+  <div class="articles-grid">
+    <div class="article-card">
+      <span class="article-tag tag-ds">Ciencia de datos</span>
+      <div class="article-title">Predicción electoral con ML: lecciones del proceso constituyente</div>
+      <div class="article-excerpt">Aplicamos Random Forest y regresión logística a datos de participación por comuna para modelar comportamiento electoral en Chile 2022–2024.</div>
+      <div class="article-meta">12 MAR 2025 · 8 min lectura</div>
+    </div>
+    <div class="article-card">
+      <span class="article-tag tag-inv">Inversiones</span>
+      <div class="article-title">El cobre como barómetro político: correlaciones históricas con el IPSA</div>
+      <div class="article-excerpt">Análisis de series de tiempo entre el precio del cobre, estabilidad gubernamental y retorno accionario en los últimos 20 años.</div>
+      <div class="article-meta">5 MAR 2025 · 11 min lectura</div>
+    </div>
+    <div class="article-card">
+      <span class="article-tag tag-pol">Política</span>
+      <div class="article-title">Polarización medida: índice de distancia ideológica en el Congreso chileno</div>
+      <div class="article-excerpt">Construimos un índice cuantitativo de polarización parlamentaria usando votaciones del período 2018–2024. Los resultados sorprenden.</div>
+      <div class="article-meta">27 FEB 2025 · 6 min lectura</div>
+    </div>
+    <div class="article-card">
+      <span class="article-tag tag-inv">Inversiones</span>
+      <div class="article-title">AFP vs S&P 500: simulación de 30 años con datos reales</div>
+      <div class="article-excerpt">¿Cuánto habría rendido invertir tu fondo previsional directamente en el índice? Un ejercicio de backtesting con datos de la CMF.</div>
+      <div class="article-meta">18 FEB 2025 · 14 min lectura</div>
+    </div>
+    <div class="article-card">
+      <span class="article-tag tag-ds">Ciencia de datos</span>
+      <div class="article-title">Sentiment analysis en redes sociales y aprobación presidencial</div>
+      <div class="article-excerpt">NLP aplicado a 800.000 tweets chilenos entre 2019 y 2024. ¿Predice el sentiment online las encuestas de opinión?</div>
+      <div class="article-meta">10 FEB 2025 · 9 min lectura</div>
+    </div>
+    <div class="article-card">
+      <span class="article-tag tag-pol">Política</span>
+      <div class="article-title">Gasto fiscal y ciclo electoral en Chile: 40 años de evidencia</div>
+      <div class="article-excerpt">Revisión econométrica del oportunismo político en el presupuesto nacional. ¿Gastan más los gobiernos en año de elecciones?</div>
+      <div class="article-meta">3 FEB 2025 · 7 min lectura</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMAS -->
+<section id="temas">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Nuestras <span>temáticas</span></h2>
+  </div>
+  <div class="topics-row">
+    <div class="topic-block ds" id="datos">
+      <div class="topic-icon">Ciencia de datos</div>
+      <div class="topic-title">Datos que revelan</div>
+      <div class="topic-desc">Machine learning, visualización y estadística aplicados a fenómenos sociales y económicos de Chile y América Latina.</div>
+      <ul class="topic-list">
+        <li>Modelos predictivos electorales</li>
+        <li>Análisis de texto y NLP</li>
+        <li>Visualización de datos públicos</li>
+        <li>Python, R y herramientas open source</li>
+      </ul>
+    </div>
+    <div class="topic-block pol" id="politica">
+      <div class="topic-icon">Política</div>
+      <div class="topic-title">Poder con evidencia</div>
+      <div class="topic-desc">Análisis cuantitativo de comportamiento político: votaciones, encuestas, polarización y ciclos electorales.</div>
+      <ul class="topic-list">
+        <li>Índices de polarización parlamentaria</li>
+        <li>Modelos de opinión pública</li>
+        <li>Economía política comparada</li>
+        <li>Datos del SERVEL y el Congreso</li>
+      </ul>
+    </div>
+    <div class="topic-block inv" id="inversiones">
+      <div class="topic-icon">Inversiones</div>
+      <div class="topic-title">Retornos con rigor</div>
+      <div class="topic-desc">Análisis financiero cuantitativo: renta fija, renta variable, commodities y su relación con el contexto político chileno.</div>
+      <ul class="topic-list">
+        <li>Backtesting de estrategias</li>
+        <li>Riesgo político y mercados</li>
+        <li>AFPs, acciones y ETFs</li>
+        <li>Cobre, litio y materias primas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div>
+    <h2>Análisis semanal en tu correo</h2>
+    <p style="color:var(--muted);margin-top:1rem;font-size:.95rem;line-height:1.8;">
+      Cada semana: un dato relevante, un gráfico que explica Chile y una idea de inversión basada en evidencia.
+    </p>
+  </div>
+  <div class="newsletter-form">
+    <div class="form-row">
+      <input type="email" class="form-input" placeholder="tu@correo.cl">
+      <button class="btn-primary" type="button">Suscribir</button>
+    </div>
+    <p class="form-note">Sin spam. Cancela cuando quieras. ~500 lectores activos.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DataPolítica</div>
+  <div class="footer-note">© 2025 · Hecho con datos y café · Santiago, Chile</div>
+</footer>
+
+</body>
+</html>
